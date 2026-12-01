@@ -1,0 +1,5 @@
+@EndUserText.label: 'Customers and Orders Service'
+define service ZUI_11CUSTOMERS_O4 {
+  expose ZC_11CUSTOMERS   as Customers;
+  expose ZC_11CUST_ORDERS as Orders;
+}

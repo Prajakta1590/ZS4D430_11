@@ -1,0 +1,11 @@
+@EndUserText.label: ' Define Inheriting Access Controls'
+@MappingRole: true
+define role Z11_C_DEPARTMENTQUERY {
+    grant
+        select
+            on
+                Z11_C_DEPARTMENTQUERY
+                    where
+                        inheriting conditions from entity Z11_R_Department;
+                        
+}

@@ -1,0 +1,60 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Customer',
+    typeNamePlural: 'Customers',
+    title: { type: #STANDARD, value: 'LastName' },
+    description: { type: #STANDARD, value: 'City' }
+  }
+}
+annotate view ZC_11CUSTOMERS with
+{
+  @UI.facet: [
+    { id: 'CustomerDetails',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Customer Details',
+      position: 10 },
+    { id: 'OrdersList',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Customer Orders',
+      position: 20,
+      targetElement: '_Orders' }
+  ]
+
+  @UI: { lineItem:       [{ position: 10, label: 'Customer ID' }],
+         identification: [{ position: 10, label: 'Customer ID' }],
+         selectionField: [{ position: 10 }] }
+  CustomerId;
+
+  @UI: { lineItem:       [{ position: 20, label: 'First Name' }],
+         identification: [{ position: 20, label: 'First Name' }] }
+  FirstName;
+
+  @UI: { lineItem:       [{ position: 30, label: 'Last Name' }],
+         identification: [{ position: 30, label: 'Last Name' }] }
+  LastName;
+
+  @UI: { lineItem:       [{ position: 40, label: 'City' }],
+         identification: [{ position: 40, label: 'City' }],
+         selectionField: [{ position: 20 }] }
+  City;
+
+  @UI: { lineItem:       [{ position: 50, label: 'Street' }],
+         identification: [{ position: 50, label: 'Street' }] }
+  Street;
+
+  @UI: { lineItem:       [{ position: 60, label: 'Postcode' }],
+         identification: [{ position: 60, label: 'Postcode' }],
+         selectionField: [{ position: 30 }] }
+  Postcode;
+
+  @UI: { lineItem:       [{ position: 70, label: 'Email' }],
+         identification: [{ position: 70, label: 'Email' }] }
+  Email;
+
+  @UI: { lineItem:       [{ position: 80, label: 'Phone' }],
+         identification: [{ position: 80, label: 'Phone' }] }
+  Phone;
+}

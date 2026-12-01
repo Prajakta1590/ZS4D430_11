@@ -1,0 +1,14 @@
+@Metadata.layer: #CUSTOMER
+
+annotate view Z11CUSTOMERS_C
+    with 
+{
+  @EndUserText.label: 'City'
+  @UI: {
+    lineItem: [{ position: 40, label: 'City' }],
+    selectionField: [{ position: 40 }],
+    identification: [{ position: 40, label: 'City' }]
+  }
+  City;
+    
+}

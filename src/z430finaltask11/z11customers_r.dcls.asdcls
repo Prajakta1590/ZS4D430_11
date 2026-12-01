@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control on Postcode final task'
+@MappingRole: true
+define role Z11CUSTOMERS_R {
+  grant select on Z11CUSTOMERS_R
+    where Postcode like '%';
+}

@@ -1,0 +1,75 @@
+managed implementation in class zbp_r_11customers unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_11CUSTOMERS alias Customer
+persistent table z11customers
+draft table z11customers_d
+lock master
+total etag LastChangedAt
+authorization master ( global, instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( mandatory : create, readonly : update ) CustomerId;
+  field ( mandatory ) FirstName, LastName;
+  field ( readonly ) LastChangedAt, LocalLastChangedAt;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation Order~validateAmount;
+  }
+
+  association _Orders { create; with draft; }
+
+  mapping for z11customers
+  {
+    CustomerId         = customerid;
+    FirstName          = first_name;
+    LastName           = last_name;
+    City               = city;
+    Street             = street;
+    Postcode           = postcode;
+    Email              = zzemail;
+    Phone              = zzphone;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZR_11CUST_ORDERS alias Order
+persistent table z11cust_orders
+draft table z11cust_ord_d
+lock dependent by _Customer
+authorization dependent by _Customer
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field ( readonly ) CustomerId, LocalLastChangedAt;
+  field ( mandatory : create, readonly : update ) OrderId;
+  field ( mandatory ) Amount, Currency;
+
+  validation validateAmount on save { create; update; field Amount; }
+  determination setDefaultCurrency on modify { create; }
+  action ( features : instance ) applyDiscount result [1] $self;
+
+  association _Customer { with draft; }
+
+  mapping for z11cust_orders
+  {
+    OrderId            = orderid;
+    CustomerId         = customerid;
+    Amount             = amount;
+    Currency           = currency;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
