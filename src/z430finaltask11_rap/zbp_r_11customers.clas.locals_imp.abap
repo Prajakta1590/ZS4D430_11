@@ -10,16 +10,58 @@ ENDCLASS.
 CLASS lhc_customer IMPLEMENTATION.
   METHOD get_global_authorizations.
     IF requested_authorizations-%create = if_abap_behv=>mk-on.
-      result-%create = if_abap_behv=>auth-allowed.
+         AUTHORITY-CHECK OBJECT 'Z11AO_POST'
+        ID 'Z11POSTCD' DUMMY
+        ID 'ACTVT'     FIELD '01'.
+      result-%create = COND #( WHEN sy-subrc = 0
+                               THEN if_abap_behv=>auth-allowed
+                               ELSE if_abap_behv=>auth-unauthorized ).
+
+    ENDIF.
+    IF requested_authorizations-%update = if_abap_behv=>mk-on.
+    AUTHORITY-CHECK OBJECT 'Z11AO_POST'
+        ID 'Z11POSTCD' DUMMY
+        ID 'ACTVT'     FIELD '02'.
+      result-%update = COND #( WHEN sy-subrc = 0
+                               THEN if_abap_behv=>auth-allowed
+                               ELSE if_abap_behv=>auth-unauthorized ).
+    ENDIF.
+    IF requested_authorizations-%delete = if_abap_behv=>mk-on.
+    AUTHORITY-CHECK OBJECT 'Z11AO_POST'
+        ID 'Z11POSTCD' DUMMY
+        ID 'ACTVT'     FIELD '06'.
+      result-%delete =  COND #( WHEN sy-subrc = 0
+                               THEN if_abap_behv=>auth-allowed
+                               ELSE if_abap_behv=>auth-unauthorized ).
+    ENDIF.
+    IF requested_authorizations-%action-Edit = if_abap_behv=>mk-on.
+      result-%action-Edit = if_abap_behv=>auth-allowed.
     ENDIF.
   ENDMETHOD.
 
   METHOD get_instance_authorizations.
-    " Allow all instance operations for this training exercise
-    result = VALUE #( FOR key IN keys
-                      ( %tky = key-%tky
-                        %update = if_abap_behv=>auth-allowed
-                        %delete = if_abap_behv=>auth-allowed  ) ).
+    READ ENTITIES OF zr_11customers IN LOCAL MODE
+      ENTITY Customer
+        FIELDS ( Postcode ) WITH CORRESPONDING #( keys )
+      RESULT DATA(lt_customers).
+    LOOP AT lt_customers INTO DATA(ls_cust).
+      AUTHORITY-CHECK OBJECT 'Z11AO_POST'
+        ID 'Z11POSTCD' FIELD ls_cust-Postcode
+        ID 'ACTVT'     FIELD '02'.
+      DATA(lv_upd) = COND #( WHEN sy-subrc = 0
+                             THEN if_abap_behv=>auth-allowed
+                             ELSE if_abap_behv=>auth-unauthorized ).
+      AUTHORITY-CHECK OBJECT 'Z11AO_POST'
+        ID 'Z11POSTCD' FIELD ls_cust-Postcode
+        ID 'ACTVT'     FIELD '06'.
+      DATA(lv_del) = COND #( WHEN sy-subrc = 0
+                             THEN if_abap_behv=>auth-allowed
+                             ELSE if_abap_behv=>auth-unauthorized ).
+      APPEND VALUE #( %tky         = ls_cust-%tky
+                      %update      = lv_upd
+                      %action-Edit = lv_upd
+                      %delete      = lv_del ) TO result.
+    ENDLOOP.
 
   ENDMETHOD.
 ENDCLASS.
@@ -38,6 +80,11 @@ CLASS lhc_order DEFINITION INHERITING FROM cl_abap_behavior_handler.
 
     METHODS applyDiscount FOR MODIFY
       IMPORTING keys FOR ACTION Order~applyDiscount RESULT result.
+     METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+   IMPORTING REQUEST requested_authorizations FOR Order RESULT result.
+
+ METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
+   IMPORTING keys REQUEST requested_authorizations FOR Order RESULT result.
 ENDCLASS.
 
 CLASS lhc_order IMPLEMENTATION.
@@ -118,6 +165,20 @@ CLASS lhc_order IMPLEMENTATION.
     result = VALUE #( FOR ls_upd IN lt_updated_orders
                       ( %tky   = ls_upd-%tky
                         %param = ls_upd ) ).
+  ENDMETHOD.
+
+    METHOD get_global_authorizations.
+
+    IF requested_authorizations-%action-applyDiscount = if_abap_behv=>mk-on.
+      result-%action-applyDiscount = if_abap_behv=>auth-allowed.
+    ENDIF.
+  ENDMETHOD.
+
+  METHOD get_instance_authorizations.
+    result = VALUE #( FOR key IN keys
+                      ( %tky                  = key-%tky
+
+                        %action-applyDiscount = if_abap_behv=>auth-allowed ) ).
   ENDMETHOD.
 
 ENDCLASS.

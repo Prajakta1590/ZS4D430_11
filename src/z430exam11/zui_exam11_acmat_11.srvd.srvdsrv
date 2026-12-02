@@ -1,0 +1,4 @@
+@EndUserText.label: 'Material Stock Service'
+define service ZUI_EXAM11_ACMAT_11 {
+  expose ZC_EXAM11_ACMAT as MaterialStock;
+}

@@ -71,28 +71,28 @@ CLASS z11cl_insert_data IMPLEMENTATION.
       ( client = sy-mandt orderid = '0000000001'
         customerid = '0000000001' amount = '150.00' currency = 'EUR' )
       ( client = sy-mandt orderid = '0000000002'
-        customerid = '0000000001' amount = '230.50' currency = 'EUR' )
+        customerid = '0000000002' amount = '230.50' currency = 'EUR' )
       " Orders for Customer 0000000002 (München)
       ( client = sy-mandt orderid = '0000000003'
-        customerid = '0000000002' amount = '99.99'  currency = 'EUR' )
+        customerid = '0000000003' amount = '99.99'  currency = 'EUR' )
       ( client = sy-mandt orderid = '0000000004'
-        customerid = '0000000002' amount = '450.00' currency = 'USD' )
+        customerid = '0000000004' amount = '450.00' currency = 'USD' )
       " Order for Customer 0000000003 (Hamburg)
       ( client = sy-mandt orderid = '0000000005'
-        customerid = '0000000003' amount = '75.00'  currency = 'EUR' )
+        customerid = '0000000005' amount = '75.00'  currency = 'EUR' )
       " Orders for Customer 0000000004 (Köln)
       ( client = sy-mandt orderid = '0000000006'
-        customerid = '0000000004' amount = '1250.00' currency = 'EUR' )
+        customerid = '0000000006' amount = '1250.00' currency = 'EUR' )
       ( client = sy-mandt orderid = '0000000007'
-        customerid = '0000000004' amount = '340.25'  currency = 'EUR' )
+        customerid = '0000000007' amount = '340.25'  currency = 'EUR' )
       " Orders for Customer 0000000005 (Frankfurt)
       ( client = sy-mandt orderid = '0000000008'
-        customerid = '0000000005' amount = '520.00' currency = 'USD' )
+        customerid = '0000000008' amount = '520.00' currency = 'USD' )
       " Orders for Customer 0000000006 (Stuttgart)
       ( client = sy-mandt orderid = '0000000009'
-        customerid = '0000000006' amount = '89.50'  currency = 'EUR' )
+        customerid = '0000000009' amount = '89.50'  currency = 'EUR' )
       ( client = sy-mandt orderid = '0000000010'
-        customerid = '0000000006' amount = '19.90'  currency = 'EUR' )
+        customerid = '0000000010' amount = '19.90'  currency = 'EUR' )
 
     ) ).
 

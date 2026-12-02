@@ -2,5 +2,5 @@
 @MappingRole: true
 define role Z11CUSTOMERS_R {
   grant select on Z11CUSTOMERS_R
-    where Postcode like '%';
+       where ( Postcode ) = aspect pfcg_auth( Z11AO_POST, Z11POSTCD, ACTVT = '03' );
 }
